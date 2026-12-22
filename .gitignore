@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+*.litertlm
+*.safetensors
+*.bin
+*.xnnpack_cache
+benchmark_state.json
+.DS_Store

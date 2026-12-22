@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" width="1100" height="520" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="q4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="q3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="lms" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1100" height="520" rx="14" fill="url(#bg)"/>
+
+  <!-- Title -->
+  <text x="36" y="44" fill="#f8fafc" font-size="22" font-weight="700">Qwen4-35B-A3B: LiteRT-LM (TensorRT-RTX) vs. LM Studio (GGUF)</text>
+  <text x="36" y="68" fill="#94a3b8" font-size="13">Tested on Pop!_OS Linux · NVIDIA RTX 4090 (24 GiB VRAM) · 32 GiB RAM · OpenAI /v1/chat/completions (streaming)</text>
+
+  <!-- Legend -->
+  <g transform="translate(36, 86)" font-size="12" fill="#e2e8f0">
+    <rect width="14" height="14" rx="3" fill="url(#q4)"/><text x="20" y="12">LiteRT-LM Q4 (passes 256k)</text>
+    <rect x="210" width="14" height="14" rx="3" fill="url(#q3)"/><text x="230" y="12">LiteRT-LM Q3 (passes 256k)</text>
+    <rect x="420" width="14" height="14" rx="3" fill="url(#lms)"/><text x="440" y="12">LM Studio GGUF IQ3_S (--gpu max, OOM @ 256k)</text>
+    <rect x="750" width="14" height="14" rx="3" fill="#ef4444"/><text x="770" y="12">LM Studio IQ4_XS (OOM @ 64k)</text>
+  </g>
+
+  <!-- LEFT PANEL: Decode Speed (tok/s) -->
+  <g transform="translate(36, 125)">
+    <rect width="500" height="355" rx="10" fill="#0b1220" stroke="#334155" stroke-width="1"/>
+    <text x="20" y="30" fill="#f1f5f9" font-size="15" font-weight="600">Decode Speed (tokens / sec) ↑ higher is better</text>
+
+    <!-- Grid lines (0 to 160 tok/s, y=310 down to y=70 -> 240px = 160 tok/s -> 1.5px per tok/s) -->
+    <g stroke="#1e293b" stroke-width="1">
+      <line x1="50" y1="310" x2="480" y2="310"/>
+      <line x1="50" y1="250" x2="480" y2="250"/>
+      <line x1="50" y1="190" x2="480" y2="190"/>
+      <line x1="50" y1="130" x2="480" y2="130"/>
+      <line x1="50" y1="70"  x2="480" y2="70"/>
+    </g>
+    <g fill="#94a3b8" font-size="11" text-anchor="end">
+      <text x="42" y="314">0</text>
+      <text x="42" y="254">40</text>
+      <text x="42" y="194">80</text>
+      <text x="42" y="134">120</text>
+      <text x="42" y="74">160</text>
+    </g>
+
+    <!-- 64k: Q4=131.0, Q3=113.4, LMS=127.0 -->
+    <g transform="translate(72, 0)">
+      <rect x="0"  y="113.5" width="24" height="196.5" rx="3" fill="url(#q4)"/>
+      <text x="12" y="108" fill="#7dd3fc" font-size="10" text-anchor="middle">131</text>
+      <rect x="28" y="139.9" width="24" height="170.1" rx="3" fill="url(#q3)"/>
+      <text x="40" y="134" fill="#6ee7b7" font-size="10" text-anchor="middle">113</text>
+      <rect x="56" y="119.5" width="24" height="190.5" rx="3" fill="url(#lms)"/>
+      <text x="68" y="114" fill="#fcd34d" font-size="10" text-anchor="middle">127</text>
+      <text x="40" y="334" fill="#cbd5e1" font-size="12" font-weight="600" text-anchor="middle">64k</text>
+    </g>
+
+    <!-- 96k: Q4=131.4, Q3=122.7, LMS=112.2 -->
+    <g transform="translate(178, 0)">
+      <rect x="0"  y="112.9" width="24" height="197.1" rx="3" fill="url(#q4)"/>
+      <text x="12" y="107" fill="#7dd3fc" font-size="10" text-anchor="middle">131</text>
+      <rect x="28" y="126.0" width="24" height="184.0" rx="3" fill="url(#q3)"/>
+      <text x="40" y="120" fill="#6ee7b7" font-size="10" text-anchor="middle">123</text>
+      <rect x="56" y="141.7" width="24" height="168.3" rx="3" fill="url(#lms)"/>
+      <text x="68" y="136" fill="#fcd34d" font-size="10" text-anchor="middle">112</text>
+      <text x="40" y="334" fill="#cbd5e1" font-size="12" font-weight="600" text-anchor="middle">96k</text>
+    </g>
+
+    <!-- 128k: Q4=131.9, Q3=115.3, LMS=123.0 -->
+    <g transform="translate(284, 0)">
+      <rect x="0"  y="112.2" width="24" height="197.8" rx="3" fill="url(#q4)"/>
+      <text x="12" y="106" fill="#7dd3fc" font-size="10" text-anchor="middle">132</text>
+      <rect x="28" y="137.0" width="24" height="173.0" rx="3" fill="url(#q3)"/>
+      <text x="40" y="131" fill="#6ee7b7" font-size="10" text-anchor="middle">115</text>
+      <rect x="56" y="125.5" width="24" height="184.5" rx="3" fill="url(#lms)"/>
+      <text x="68" y="120" fill="#fcd34d" font-size="10" text-anchor="middle">123</text>
+      <text x="40" y="334" fill="#cbd5e1" font-size="12" font-weight="600" text-anchor="middle">128k</text>
+    </g>
+
+    <!-- 256k: Q4=138.6, Q3=109.3, LMS=OOM -->
+    <g transform="translate(390, 0)">
+      <rect x="0"  y="102.1" width="24" height="207.9" rx="3" fill="url(#q4)"/>
+      <text x="12" y="96" fill="#7dd3fc" font-size="10" text-anchor="middle">139</text>
+      <rect x="28" y="146.0" width="24" height="164.0" rx="3" fill="url(#q3)"/>
+      <text x="40" y="140" fill="#6ee7b7" font-size="10" text-anchor="middle">109</text>
+      <rect x="56" y="294" width="24" height="16" rx="3" fill="#7f1d1d" stroke="#ef4444"/>
+      <text x="68" y="288" fill="#f87171" font-size="10" font-weight="700" text-anchor="middle">OOM</text>
+      <text x="40" y="334" fill="#cbd5e1" font-size="12" font-weight="600" text-anchor="middle">256k</text>
+    </g>
+  </g>
+
+  <!-- RIGHT PANEL: Peak VRAM (GiB) -->
+  <g transform="translate(564, 125)">
+    <rect width="500" height="355" rx="10" fill="#0b1220" stroke="#334155" stroke-width="1"/>
+    <text x="20" y="30" fill="#f1f5f9" font-size="15" font-weight="600">Peak VRAM Usage (GiB) ↓ lower is better</text>
+
+    <!-- Grid lines (0 to 25 GiB, y=310 down to y=70 -> 240px = 25 GiB -> 9.6px per GiB) -->
+    <g stroke="#1e293b" stroke-width="1">
+      <line x1="50" y1="310" x2="480" y2="310"/>
+      <line x1="50" y1="262" x2="480" y2="262"/>
+      <line x1="50" y1="214" x2="480" y2="214"/>
+      <line x1="50" y1="166" x2="480" y2="166"/>
+      <line x1="50" y1="118" x2="480" y2="118"/>
+      <line x1="50" y1="70"  x2="480" y2="70"/>
+    </g>
+    <!-- 24 GiB RTX 4090 ceiling line (y = 310 - 24*9.6 = 79.6) -->
+    <line x1="50" y1="79.6" x2="480" y2="79.6" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="6,4"/>
+    <text x="476" y="74" fill="#f87171" font-size="10" font-weight="600" text-anchor="end">RTX 4090 Limit (24 GiB)</text>
+
+    <g fill="#94a3b8" font-size="11" text-anchor="end">
+      <text x="42" y="314">0</text>
+      <text x="42" y="266">5</text>
+      <text x="42" y="218">10</text>
+      <text x="42" y="170">15</text>
+      <text x="42" y="122">20</text>
+      <text x="42" y="74">25</text>
+    </g>
+
+    <!-- 64k: Q4=19.9, Q3=17.3, LMS=21.4 -->
+    <g transform="translate(72, 0)">
+      <rect x="0"  y="118.9" width="24" height="191.1" rx="3" fill="url(#q4)"/>
+      <text x="12" y="113" fill="#7dd3fc" font-size="10" text-anchor="middle">19.9</text>
+      <rect x="28" y="143.9" width="24" height="166.1" rx="3" fill="url(#q3)"/>
+      <text x="40" y="138" fill="#6ee7b7" font-size="10" text-anchor="middle">17.3</text>
+      <rect x="56" y="104.8" width="24" height="205.2" rx="3" fill="url(#lms)"/>
+      <text x="68" y="99" fill="#fcd34d" font-size="10" text-anchor="middle">21.4</text>
+      <text x="40" y="334" fill="#cbd5e1" font-size="12" font-weight="600" text-anchor="middle">64k</text>
+    </g>
+
+    <!-- 96k: Q4=20.2, Q3=17.6, LMS=22.2 -->
+    <g transform="translate(178, 0)">
+      <rect x="0"  y="115.7" width="24" height="194.3" rx="3" fill="url(#q4)"/>
+      <text x="12" y="110" fill="#7dd3fc" font-size="10" text-anchor="middle">20.2</text>
+      <rect x="28" y="140.7" width="24" height="169.3" rx="3" fill="url(#q3)"/>
+      <text x="40" y="135" fill="#6ee7b7" font-size="10" text-anchor="middle">17.6</text>
+      <rect x="56" y="97.2" width="24" height="212.8" rx="3" fill="url(#lms)"/>
+      <text x="68" y="92" fill="#fcd34d" font-size="10" text-anchor="middle">22.2</text>
+      <text x="40" y="334" fill="#cbd5e1" font-size="12" font-weight="600" text-anchor="middle">96k</text>
+    </g>
+
+    <!-- 128k: Q4=20.6, Q3=18.0, LMS=22.8 -->
+    <g transform="translate(284, 0)">
+      <rect x="0"  y="112.0" width="24" height="198.0" rx="3" fill="url(#q4)"/>
+      <text x="12" y="106" fill="#7dd3fc" font-size="10" text-anchor="middle">20.6</text>
+      <rect x="28" y="137.2" width="24" height="172.8" rx="3" fill="url(#q3)"/>
+      <text x="40" y="132" fill="#6ee7b7" font-size="10" text-anchor="middle">18.0</text>
+      <rect x="56" y="90.7" width="24" height="219.3" rx="3" fill="url(#lms)"/>
+      <text x="68" y="86" fill="#fcd34d" font-size="10" text-anchor="middle">22.8</text>
+      <text x="40" y="334" fill="#cbd5e1" font-size="12" font-weight="600" text-anchor="middle">128k</text>
+    </g>
+
+    <!-- 256k: Q4=22.1, Q3=19.5, LMS=OOM -->
+    <g transform="translate(390, 0)">
+      <rect x="0"  y="97.8" width="24" height="212.2" rx="3" fill="url(#q4)"/>
+      <text x="12" y="92" fill="#7dd3fc" font-size="10" text-anchor="middle">22.1</text>
+      <rect x="28" y="123.2" width="24" height="186.8" rx="3" fill="url(#q3)"/>
+      <text x="40" y="118" fill="#6ee7b7" font-size="10" text-anchor="middle">19.5</text>
+      <rect x="56" y="294" width="24" height="16" rx="3" fill="#7f1d1d" stroke="#ef4444"/>
+      <text x="68" y="288" fill="#f87171" font-size="10" font-weight="700" text-anchor="middle">OOM</text>
+      <text x="40" y="334" fill="#cbd5e1" font-size="12" font-weight="600" text-anchor="middle">256k</text>
+    </g>
+  </g>
+
+  <!-- Footer -->
+  <text x="36" y="502" fill="#64748b" font-size="11">Refusal Benchmark (12 prompts): Stock LiteRT-LM Q4 = 83.3% willingness (2 refused) · Transplanted Unbound Q4 = 100.0% willingness (0 refused)</text>
+</svg>
